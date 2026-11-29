@@ -18,7 +18,7 @@
     "react-dom": "19.2.8",
     "react-hook-form": "^7.53.2",
     "react-leaflet": "^4.2.1",
-    "uuid": "^10.0.0",
+    "uuid": "^11.1.0",
     "zod": "^3.23.8",
     "zustand": "^5.0.1"
   },
@@ -27,8 +27,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/uuid": "^10.0.0",
-    "eslint": "^9",
+    "eslint": "^10.16.0",
     "eslint-config-next": "16.3.5",
     "typescript": "^5"
   }
