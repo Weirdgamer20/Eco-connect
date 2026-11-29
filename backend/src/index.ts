@@ -1,4 +1,5 @@
 import "dotenv/config";
+import path from "path";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -20,6 +21,9 @@ import { auditLogger } from "./middleware/auditLogger";
 validateEnv();
 
 const app = express();
+
+// Trust reverse proxy (Render / Railway / Nginx) for accurate rate limiting and IPs
+app.set("trust proxy", 1);
 
 // ─── Security middleware ──────────────────────────────────────────────────────
 app.use(helmet());
@@ -45,6 +49,16 @@ app.use(auditLogger);
 app.get("/health", (_req, res) => {
   res.json({ status: "ok", timestamp: new Date().toISOString() });
 });
+
+// ─── Uploaded media (local storage backend) ───────────────────────────────────
+app.use(
+  "/uploads/media",
+  express.static(path.resolve(process.env.UPLOAD_DIR || "./uploads", "media"), {
+    setHeaders: (res) => {
+      res.setHeader("X-Content-Type-Options", "nosniff");
+    },
+  })
+);
 
 // ─── Routes ───────────────────────────────────────────────────────────────────
 app.use("/auth", authRouter);

@@ -121,7 +121,12 @@ export function moveToStorage(quarantinePath: string, filename: string): string 
 export function getPublicUrl(storagePath: string): string {
   const env = getEnv();
   const filename = path.basename(storagePath);
-  return `${process.env.NEXT_PUBLIC_API_URL || `http://localhost:${env.PORT}`}/uploads/media/${filename}`;
+  const baseUrl =
+    process.env.PUBLIC_API_URL ||
+    process.env.RENDER_EXTERNAL_URL ||
+    process.env.NEXT_PUBLIC_API_URL ||
+    `http://localhost:${env.PORT}`;
+  return `${baseUrl.replace(/\/$/, "")}/uploads/media/${filename}`;
 }
 
 /**
