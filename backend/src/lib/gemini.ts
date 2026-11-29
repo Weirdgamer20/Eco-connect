@@ -10,6 +10,9 @@ let _embeddingModel: GenerativeModel | undefined;
 function getGenAI(): GoogleGenerativeAI {
   if (!_genAI) {
     const env = getEnv();
+    if (!env.GEMINI_API_KEY) {
+      throw new Error("GEMINI_API_KEY is required for AI operations");
+    }
     _genAI = new GoogleGenerativeAI(env.GEMINI_API_KEY);
   }
   return _genAI;
