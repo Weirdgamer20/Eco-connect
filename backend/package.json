@@ -1,14 +1,6 @@
 {
   "name": "@ecoconnect/backend",
   "version": "0.1.0",
-  "allowScripts": {
-    "@prisma/client": true,
-    "@prisma/engines": true,
-    "prisma": true,
-    "sharp": true,
-    "esbuild": true,
-    "msgpackr-extract": true
-  },
   "private": true,
   "scripts": {
     "dev": "tsx watch src/index.ts",
